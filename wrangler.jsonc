@@ -1,5 +1,6 @@
 // Cloudflare settings: serve this folder as a static site.
-// worker.js shows a "coming soon" page on sarcomahub.com until launch.
+// worker.js shows a "coming soon" page on sarcomahub.com until launch,
+// and answers the chatbot at /api/chat (setup steps in chatbot/README.md).
 {
   "name": "sarcomahub-website",
   "main": "worker.js",
@@ -11,5 +12,18 @@
     "run_worker_first": true,
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
+  },
+  // Chatbot: at most 15 questions per minute from one visitor.
+  "ratelimits": [
+    { "name": "CHAT_RATE", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }
+  ],
+  // Chatbot settings that are not secret. The endpoint address and token are secrets:
+  //   npx wrangler secret put MEDGEMMA_URL
+  //   npx wrangler secret put MEDGEMMA_TOKEN
+  "vars": {
+    "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it"
   }
+  // To keep consented conversations for improving the chatbot, create a KV store
+  // (npx wrangler kv namespace create CHAT_LOG) and paste the block it prints here, e.g.
+  // ,"kv_namespaces": [ { "binding": "CHAT_LOG", "id": "<id it prints>" } ]
 }
