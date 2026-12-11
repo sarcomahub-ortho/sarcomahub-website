@@ -22,6 +22,14 @@
   //   npx wrangler secret put MEDGEMMA_TOKEN
   "vars": {
     "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it"
+  },
+  // Pull request previews (Cloudflare runs "wrangler preview" for branches) need their own copy
+  // of the settings above. Previews have no MEDGEMMA_URL secret, so they run the chat in test mode.
+  "previews": {
+    "vars": { "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it" },
+    "ratelimits": [
+      { "name": "CHAT_RATE", "namespace_id": "1002", "simple": { "limit": 15, "period": 60 } }
+    ]
   }
   // To keep consented conversations for improving the chatbot, create a KV store
   // (npx wrangler kv namespace create CHAT_LOG) and paste the block it prints here, e.g.
