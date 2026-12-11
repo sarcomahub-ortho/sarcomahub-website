@@ -182,7 +182,11 @@ export async function askWorkersAI(env, history, hits) {
     messages,
     max_completion_tokens: 1500,
     temperature: 0.3,
+    // Gemma 4 can "think" before answering, which made replies take ~20 s. Patient answers
+    // are grounded in the reviewed answers, so thinking is switched off for speed.
+    chat_template_kwargs: { enable_thinking: false },
   });
+  if (env.CHAT_DEBUG) console.log("workers ai usage", JSON.stringify(data?.usage));
   const raw = data?.choices?.[0]?.message?.content ?? data?.response;
   const reply = clean(typeof raw === "string" ? raw : "");
   if (!reply) throw new Error("empty reply from Workers AI");
