@@ -99,7 +99,7 @@
     var box = el('div', 'msg ' + (m.role === 'user' ? 'me' : 'bot') + (m.kind === 'urgent' ? ' urgent' : '') + (m.kind === 'error' ? ' error' : ''));
     if (m.role === 'user') box.appendChild(el('p', null, m.content));
     else box.innerHTML = format(m.content);
-    if (m.kind === 'demo') box.appendChild(el('p', 'msg-note', 'Test mode: MedGemma is not connected yet, so this is the closest answer written by the team.'));
+    if (m.kind === 'demo') box.appendChild(el('p', 'msg-note', 'Test mode: MedGemma is not connected yet. This is a draft answer that Dr Suraj Hindiskere has not reviewed yet.'));
     if (m.sources && m.sources.length) {
       var more = el('p', 'msg-src');
       more.appendChild(document.createTextNode('Read more: '));
