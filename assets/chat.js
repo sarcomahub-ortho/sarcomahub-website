@@ -42,10 +42,9 @@
     '<button type="button" class="chat-x" aria-label="Close">×</button></header>' +
     '<div class="chat-body">' +
       '<div class="chat-intro">' +
-        '<p>Ask any question about bone and soft tissue tumours, tests, surgery or recovery. Answers come from an AI assistant (MedGemma) guided by answers written by Dr Suraj Hindiskere\'s team.</p>' +
+        '<p>Ask any question about bone and soft tissue tumours, tests, surgery or recovery.</p>' +
         '<p class="chat-warn"><b>It gives general information, not medical advice.</b> It cannot see your scans or reports and cannot diagnose. If someone is unwell, call 112 or SPARSH Hospital on <a href="tel:+918061222000">080 61 222 000</a>.</p>' +
         '<label class="chat-check"><input type="checkbox" id="chatAgree"><span>I understand this is general information, not a diagnosis or medical advice.</span></label>' +
-        '<label class="chat-check"><input type="checkbox" id="chatKeep"><span>Optional: help improve the answers. SarcomaHub may keep this conversation for up to 12 months, with phone numbers and emails removed, to be read by the medical team. I am 18 or older. <a href="/privacy/#chat">How we use it</a></span></label>' +
         '<button type="button" class="btn dark chat-start" disabled>Start</button>' +
       '</div>' +
       '<div class="chat-log" aria-live="polite" hidden></div>' +
@@ -65,12 +64,12 @@
   document.body.appendChild(panel);
 
   var intro = panel.querySelector('.chat-intro'), log = panel.querySelector('.chat-log'), form = panel.querySelector('.chat-form');
-  var input = panel.querySelector('#chatInput'), agree = panel.querySelector('#chatAgree'), keep = panel.querySelector('#chatKeep');
+  var input = panel.querySelector('#chatInput'), agree = panel.querySelector('#chatAgree');
   var start = panel.querySelector('.chat-start');
 
   agree.addEventListener('change', function () { start.disabled = !agree.checked; });
   start.addEventListener('click', function () {
-    state.agreed = true; state.keep = keep.checked; save(); showChat(); input.focus();
+    state.agreed = true; state.keep = false; save(); showChat(); input.focus();
   });
 
   function open() { panel.hidden = false; launcher.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('chat-open'); (state.agreed ? input : agree).focus(); }
