@@ -16,7 +16,7 @@ import pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tools" / "pages"
-V = "11"  # bump to make browsers fetch fresh CSS, JS and images
+V = "17"  # bump to make browsers fetch fresh CSS, JS and images
 
 NAV = [
     ("home", "/", "Home"),
@@ -77,11 +77,12 @@ FOOT = """</main>
       <p><a href="https://wa.me/919111609222">WhatsApp +91 9111 60 9222</a><br><a href="mailto:sarcomahub@gmail.com">sarcomahub@gmail.com</a></p>
     </div>
     <div class="links"><b>Learn</b><a href="/understanding-sarcoma/">What is sarcoma</a><a href="/understanding-sarcoma/#learn-signs">Warning signs</a><a href="/understanding-sarcoma/#learn-biopsy">Biopsy</a><a href="/understanding-sarcoma/#learn-surgery">Surgery</a></div>
-    <div class="links"><b>Connect</b><a href="/for-parents/">For families</a><a href="/stories/">Share your story</a><a href="/get-in-touch/">Get in touch</a><a href="https://instagram.com/sarcomahub/" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="links"><b>Connect</b><a href="/for-parents/">For families</a><a href="/stories/">Share your story</a><a href="/get-in-touch/">Get in touch</a><a href="#" data-open-chat>Ask a question</a><a href="/privacy/">Privacy</a><a href="https://instagram.com/sarcomahub/" target="_blank" rel="noopener">Instagram</a></div>
     <p class="disclaimer">The information on SarcomaHub is for general education and does not replace advice from your own doctor. If you are worried about a lump, swelling or bone pain, please see a doctor. If someone is unwell, call SPARSH Hospital on 080 61 222 000 or go to the nearest hospital.</p>
   </div>
 </footer>
 <script src="/assets/site.js?v={v}" defer></script>
+<script src="/assets/chat.js?v={v}" defer></script>
 </body>
 </html>
 """
