@@ -59,9 +59,13 @@ async function chat(request, env, ctx) {
   } else if (!env.MEDGEMMA_URL) {
     // Demo mode until the MedGemma endpoint is connected: show the closest reviewed answer.
     kind = "demo";
-    reply = hits.length
-      ? hits[0].entry.answer
-      : "I don't have a reviewed answer to that yet. Please message our team on WhatsApp +91 9111 60 9222 or use the Get in touch page.";
+    // Only show a stored answer when it clearly matches the question; otherwise say so.
+    const best = hits[0];
+    const sure = best && best.coverage >= 0.5 && best.score >= 3;
+    reply = sure
+      ? best.entry.answer
+      : "I don't have a reviewed answer to that question yet. Please message our team on WhatsApp +91 9111 60 9222 or use the Get in touch page, and we will reply.";
+    if (!sure) sources.length = 0;
   } else {
     try {
       const out = await askModel(env, history, hits);

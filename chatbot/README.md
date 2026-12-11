@@ -27,10 +27,10 @@ Until the MedGemma endpoint is connected, the chat runs in **test mode**: it rep
 
 ## 1. Review the starter answers
 
-`chatbot/knowledge.json` has 32 starter answers taken from the website text. Read each one, correct it, and change `"reviewed": false` to `true`. Add new entries as you notice questions patients ask. Each entry:
+`chatbot/knowledge.json` has 126 starter answers, written from the website text and general medical knowledge. Read each one, correct it, and change `"reviewed": false` to `true`. Add new entries as you notice questions patients ask. Each entry:
 
 ```json
-{ "id": "short-name", "question": "The question as a patient would ask it", "answer": "Your answer in plain language", "link": "/understanding-sarcoma/#learn-biopsy", "reviewed": true }
+{ "id": "short-name", "question": "The question as a patient would ask it", "also": ["other ways patients say it"], "answer": "Your answer in plain language", "link": "/understanding-sarcoma/#learn-biopsy", "reviewed": true }
 ```
 
 ## 2. Start a MedGemma endpoint (Hugging Face)

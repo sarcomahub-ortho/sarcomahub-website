@@ -1,9 +1,13 @@
 {
-  "_about": "SarcomaHub chatbot knowledge base. Each entry is an answer Dr Suraj Hindiskere has written or approved. The chatbot finds the 3 entries closest to a patient's question and must answer from them. Add new entries as you answer new questions in clinic. Set reviewed to true once you have checked an entry; entries with reviewed false are starter drafts copied from the website text.",
+  "_about": "SarcomaHub chatbot knowledge base. Each entry is an answer Dr Suraj Hindiskere has written or approved. The chatbot finds the 3 entries closest to a patient's question and must answer from them. Add new entries as you answer new questions in clinic. Set reviewed to true once you have checked an entry; entries with reviewed false are drafts written by Claude from the website text and general medical knowledge, waiting for your check. 'also' lists other ways patients may phrase the question; it only helps matching.",
   "entries": [
     {
       "id": "what-is-sarcoma",
       "question": "What is sarcoma? Is it cancer?",
+      "also": [
+        "what is bone cancer",
+        "sarcoma meaning"
+      ],
       "answer": "Sarcoma is a cancer that starts in the body's connective tissues: bone, cartilage, muscle, fat, nerves, blood vessels and the deep tissues that hold everything together. It can appear almost anywhere, but is most common in the arms and legs. Bone sarcomas start in the bone; soft tissue sarcomas start in the soft tissues around it. Not every bone or soft tissue tumour is cancer: many are benign, but some benign tumours still need specialist care. Because sarcoma is rare and has many subtypes, it is best looked after by a specialist team that sees many patients with it.",
       "link": "/understanding-sarcoma/#learn-what",
       "reviewed": false
@@ -11,13 +15,37 @@
     {
       "id": "every-lump",
       "question": "I have a lump. Is every lump a sarcoma or cancer?",
+      "also": [
+        "lump in thigh",
+        "swelling in arm",
+        "should I worry about lump"
+      ],
       "answer": "No. Most lumps are benign, such as lipomas (fatty lumps) or cysts. But a lump that is larger than 5 cm (bigger than a golf ball), lies deep under the muscle, is growing, or has come back after being removed should be checked with an MRI and seen by a bone and soft tissue tumour specialist.",
       "link": "/understanding-sarcoma/#learn-signs",
       "reviewed": false
     },
     {
+      "id": "benign-malignant",
+      "question": "What is the difference between a benign and a malignant tumour?",
+      "also": [
+        "benign or cancer",
+        "is it cancer or not",
+        "malignant meaning",
+        "benign meaning"
+      ],
+      "answer": "A benign tumour is not cancer: it does not spread to other parts of the body, although some benign bone tumours can still grow, damage the bone or come back after treatment. A malignant tumour (cancer, such as a sarcoma) can invade nearby tissue and spread, most often to the lungs. Scans give clues, but usually only a biopsy examined by a pathologist can tell for certain which one a tumour is.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
       "id": "warning-signs",
       "question": "What are the warning signs of a bone or soft tissue tumour? When should I see a doctor?",
+      "also": [
+        "lump growing fast",
+        "growing lump",
+        "lump getting bigger",
+        "red flags"
+      ],
       "answer": "Sarcoma often causes few symptoms at first. Please see a doctor soon if you notice: a lump that is growing, larger than 5 cm, or deep in the muscle; a lump that comes back after it was removed; bone pain that does not settle or is worse at night; swelling or stiffness near a joint, or a limp without a clear cause; or a bone that breaks after a minor fall. A painless lump is easy to ignore, and bone pain can be mistaken for a sports injury or growing pains.",
       "link": "/understanding-sarcoma/#learn-signs",
       "reviewed": false
@@ -25,6 +53,7 @@
     {
       "id": "dont-remove-lump",
       "question": "Can I just get the lump removed by a local surgeon?",
+      "also": [],
       "answer": "Please do not have a lump cut out before it is properly investigated. If a sarcoma is removed without planning (an 'unplanned excision' or 'shelling out'), tumour cells can be left behind and spread into the surrounding tissue. A second, much bigger operation is then often needed, sometimes with radiotherapy, and the chance of saving the limb falls. An MRI and a planned biopsy by a specialist team come first.",
       "link": "/understanding-sarcoma/#learn-surgery",
       "reviewed": false
@@ -32,6 +61,7 @@
     {
       "id": "diagnosis-steps",
       "question": "How is sarcoma diagnosed? What tests will I need?",
+      "also": [],
       "answer": "Diagnosis usually follows these steps: a consultation and examination by a specialist; an X-ray (to see the bone) and an MRI (to see the tumour's size and how close it is to nerves, vessels and joints); a biopsy, ideally done by the team who will do the surgery; staging scans such as a CT scan of the chest, and sometimes a PET-CT or bone scan, to check whether the disease has spread; and finally a tumour board, where surgeons, oncologists, radiologists and pathologists agree a treatment plan together.",
       "link": "/understanding-sarcoma/#learn-diagnosis",
       "reviewed": false
@@ -39,6 +69,7 @@
     {
       "id": "why-mri",
       "question": "Why do I need an MRI before surgery?",
+      "also": [],
       "answer": "The MRI shows the tumour's exact size and its relation to nerves, blood vessels and joints. The surgeon needs this to plan the biopsy and the operation safely, and to decide whether the limb and joint can be saved.",
       "link": "/understanding-sarcoma/#learn-diagnosis",
       "reviewed": false
@@ -46,6 +77,7 @@
     {
       "id": "what-biopsy",
       "question": "What is a biopsy and why do I need one?",
+      "also": [],
       "answer": "A biopsy takes a small piece of the tumour so it can be studied under a microscope. Scans show where a tumour is and how big it is, but only the tissue can tell exactly what kind of tumour it is, and that answer decides the whole treatment plan. The most common type is a core needle biopsy: a hollow needle takes a few thin cores of tissue, usually guided by ultrasound or CT, through a tiny cut. An open biopsy is a small planned operation, used when a needle cannot get enough tissue.",
       "link": "/understanding-sarcoma/#learn-biopsy",
       "reviewed": false
@@ -53,6 +85,9 @@
     {
       "id": "biopsy-spread",
       "question": "Does a biopsy make the cancer spread?",
+      "also": [
+        "biopsy spread cancer"
+      ],
       "answer": "No, not when it is planned properly. The track of the biopsy needle can carry tumour cells, so the surgeon who will do the operation places the biopsy along the line of the final cut and removes the track later together with the tumour. This is why the biopsy should be planned by the treating surgeon. A badly placed biopsy can make limb-saving surgery harder.",
       "link": "/understanding-sarcoma/#learn-biopsy",
       "reviewed": false
@@ -60,6 +95,7 @@
     {
       "id": "biopsy-pain-time",
       "question": "Is the biopsy painful? How long do biopsy results take?",
+      "also": [],
       "answer": "A needle biopsy is usually a day procedure under local anaesthesia, sometimes with mild sedation, so you should feel little during it. Children, and biopsies in deep areas such as the pelvis or spine, may need a short general anaesthetic. Mild soreness for a few days afterwards is common. Results usually take about 5 to 10 working days; special stains or molecular tests can take longer, and your team will tell you when to expect the report.",
       "link": "/understanding-sarcoma/#learn-biopsy",
       "reviewed": false
@@ -67,6 +103,7 @@
     {
       "id": "biopsy-aftercare",
       "question": "What should I do and avoid after a biopsy?",
+      "also": [],
       "answer": "Keep the dressing clean and dry for 2 to 3 days. Take the pain relief your team recommends. Avoid heavy lifting or strenuous activity with that limb until you are told it is safe; if the tumour is in a leg bone, use crutches if advised. Do not massage the area or apply heat or local remedies. Contact your team if you notice fever, spreading redness, bleeding or a sudden increase in pain.",
       "link": "/understanding-sarcoma/#learn-biopsy",
       "reviewed": false
@@ -74,6 +111,7 @@
     {
       "id": "oncopathologist",
       "question": "Why should an oncopathologist look at my biopsy?",
+      "also": [],
       "answer": "Sarcomas are rare and come in many subtypes that can look alike under the microscope. An oncopathologist, a pathologist who specialises in tumours, sees them often and is more likely to give an accurate diagnosis. Special stains (immunohistochemistry) and sometimes genetic or molecular tests help identify the exact type and grade.",
       "link": "/understanding-sarcoma/#learn-biopsy",
       "reviewed": false
@@ -81,6 +119,7 @@
     {
       "id": "treatment-overview",
       "question": "How is sarcoma treated?",
+      "also": [],
       "answer": "Treatment depends on the type, size, grade and location of the tumour, and most people have a combination. Surgery removes the tumour with a margin of healthy tissue. Chemotherapy is used for tumours such as osteosarcoma and Ewing sarcoma, often before surgery to shrink the tumour and treat tiny deposits elsewhere, and again afterwards. Radiotherapy is often used for soft tissue sarcomas and Ewing sarcoma, before or after surgery. Targeted therapy and clinical trials may suit some subtypes. Your team decides the plan for your situation.",
       "link": "/understanding-sarcoma/#learn-treatment",
       "reviewed": false
@@ -88,6 +127,11 @@
     {
       "id": "lose-limb",
       "question": "Will I lose my arm or leg? Is amputation needed?",
+      "also": [
+        "amputation",
+        "lose my leg",
+        "save the leg"
+      ],
       "answer": "For most patients, no. With modern surgery the large majority keep their limb (limb salvage), with the bone rebuilt using a metal implant, a bone graft or both. Whether this is possible depends on the tumour and where it is, so your surgeon will explain the options for your situation.",
       "link": "/understanding-sarcoma/#learn-surgery",
       "reviewed": false
@@ -95,6 +139,7 @@
     {
       "id": "surgery-types",
       "question": "What is curettage? What is wide excision or en bloc surgery?",
+      "also": [],
       "answer": "There are two main approaches. Curettage (intralesional surgery) is for benign and locally aggressive tumours such as bone cysts and giant cell tumour: the surgeon makes a window in the bone, scrapes the tumour out, often treats the cavity walls, and fills the space with bone graft or cement, keeping the patient's own bone and joint. Wide or en bloc excision is for aggressive and malignant tumours such as osteosarcoma, Ewing sarcoma, chondrosarcoma and soft tissue sarcomas: the tumour is removed in one piece with a cuff of healthy tissue around it (the margin), without ever opening it.",
       "link": "/understanding-sarcoma/#learn-surgery",
       "reviewed": false
@@ -102,13 +147,33 @@
     {
       "id": "reconstruction",
       "question": "How is the bone rebuilt after tumour surgery? What is a megaprosthesis?",
+      "also": [
+        "metal implant",
+        "bone graft"
+      ],
       "answer": "When a section of bone or a joint is removed it has to be rebuilt. A megaprosthesis (endoprosthesis) is a modular metal implant that replaces the bone and nearby joint: it allows early walking, and growing versions exist for children, but it can loosen, wear or get infected over the years. Biological reconstruction uses bone (the patient's own treated bone, donor bone, or a living graft such as the fibula): once healed it can last a lifetime, but healing takes months. Combinations and custom 3D-printed implants are used for difficult areas such as the pelvis. The right choice depends on age, activity, the bone involved and other treatment, so the plan is made for each person.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "megaprosthesis",
+      "question": "What is a megaprosthesis?",
+      "also": [
+        "endoprosthesis",
+        "tumour prosthesis",
+        "metal implant replacing bone"
+      ],
+      "answer": "A megaprosthesis (also called an endoprosthesis or tumour prosthesis) is a large metal implant that replaces the section of bone removed with a tumour, together with the nearby joint, most often around the knee, hip or shoulder. It is assembled from parts of different sizes during the operation, or custom-made from the patient's scans. It allows walking to start early, usually within days. Over the years it can loosen, wear or become infected, so some patients need further surgery later.",
       "link": "/understanding-sarcoma/#learn-surgery",
       "reviewed": false
     },
     {
       "id": "cure",
       "question": "Can sarcoma be cured? What are the chances?",
+      "also": [
+        "can it be cured",
+        "chances of survival"
+      ],
       "answer": "Many sarcomas can be cured, especially when found early, before they have spread, and treated by a specialist team from the start. The outlook depends on the exact type, grade and stage, and on how the tumour responds to treatment, so only your own doctors can tell you what to expect in your situation.",
       "link": "/understanding-sarcoma/#learn-faq",
       "reviewed": false
@@ -116,6 +181,9 @@
     {
       "id": "osteosarcoma",
       "question": "What is osteosarcoma?",
+      "also": [
+        "bone cancer in teenagers"
+      ],
       "answer": "Osteosarcoma is the most common cancer that starts in bone. It usually affects teenagers and young adults, often around the knee or shoulder, and typically causes bone pain (often worse at night) and sometimes swelling. Treatment is usually chemotherapy before and after surgery, with the tumour removed in one piece with a margin of healthy tissue; most patients keep their limb. Treatment usually takes about 6 to 9 months, and many patients are cured, especially when it has not spread.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -123,6 +191,7 @@
     {
       "id": "ewing",
       "question": "What is Ewing sarcoma?",
+      "also": [],
       "answer": "Ewing sarcoma is a cancer of bone or soft tissue seen mostly in children and young people, often in the pelvis, legs or chest wall. It can cause pain, swelling and sometimes fever. Treatment usually combines chemotherapy with surgery, radiotherapy or both, planned by a specialist team. Your team can explain what to expect for your situation.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -130,6 +199,7 @@
     {
       "id": "chondrosarcoma",
       "question": "What is chondrosarcoma?",
+      "also": [],
       "answer": "Chondrosarcoma is a cancer that starts in cartilage. It is more common in adults, often in the pelvis, thigh bone or shoulder. Surgery to remove it completely with a margin of healthy tissue is the main treatment; chemotherapy and radiotherapy are used less often than for other bone cancers. How it is treated depends on its grade, so a specialist team and an oncopathologist should be involved.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -137,6 +207,7 @@
     {
       "id": "soft-tissue-sarcoma",
       "question": "What is a soft tissue sarcoma?",
+      "also": [],
       "answer": "Soft tissue sarcomas are a large family of cancers that start in the soft tissues: fat, muscle, nerves, blood vessels and deep connective tissue. They include liposarcoma, leiomyosarcoma, synovial sarcoma and undifferentiated pleomorphic sarcoma. They often appear as a painless lump that is growing, larger than 5 cm or deep in the muscle. Treatment is mainly surgery to remove the tumour with a margin of healthy tissue, often with radiotherapy before or after.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -144,6 +215,7 @@
     {
       "id": "chemo-side-effects",
       "question": "What are the side effects of chemotherapy?",
+      "also": [],
       "answer": "Chemotherapy affects fast-growing cells, so common side effects include tiredness, nausea and vomiting, hair loss, mouth sores, and low blood counts, which make infections more likely. Most side effects are temporary and the team gives medicines to prevent and treat them. A fever during chemotherapy needs urgent attention. Your oncologist will explain the side effects of your specific treatment.",
       "link": "/understanding-sarcoma/#learn-treatment",
       "reviewed": false
@@ -151,6 +223,7 @@
     {
       "id": "radiotherapy",
       "question": "What is radiotherapy? Does it hurt?",
+      "also": [],
       "answer": "Radiotherapy uses high-energy beams aimed at the tumour. It is often used for soft tissue sarcomas and Ewing sarcoma, before or after surgery. The treatment itself is painless and takes a few minutes each day, usually over several weeks. Side effects are mostly in the treated area, such as skin redness and tiredness, and your radiation oncologist will explain what to expect.",
       "link": "/understanding-sarcoma/#learn-treatment",
       "reviewed": false
@@ -158,6 +231,7 @@
     {
       "id": "types",
       "question": "What are the common types of bone and soft tissue tumours?",
+      "also": [],
       "answer": "Osteosarcoma is the most common bone cancer, usually in teenagers and young adults around the knee or shoulder. Ewing sarcoma is seen mostly in children and young people, often in the pelvis, legs or chest wall. Chondrosarcoma starts in cartilage and is more common in adults. Soft tissue sarcomas include liposarcoma, leiomyosarcoma, synovial sarcoma and undifferentiated pleomorphic sarcoma. Giant cell tumour of bone is usually benign but can damage bone near a joint and come back. Other benign tumours include aneurysmal bone cyst, simple bone cyst and osteoid osteoma. Cancer spread to bone from another organ (metastasis) and myeloma are much more common than cancers that start in bone.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -165,6 +239,7 @@
     {
       "id": "giant-cell-tumour",
       "question": "What is a giant cell tumour of bone? Is it cancer?",
+      "also": [],
       "answer": "Giant cell tumour of bone is usually benign (not cancer), but it can damage the bone near a joint and can come back after treatment, so it should be treated by a bone tumour team. It is often treated with extended curettage: the tumour is scraped out, the cavity walls are treated, and the space is filled with bone graft or cement, keeping the patient's own joint.",
       "link": "/understanding-sarcoma/#learn-types",
       "reviewed": false
@@ -172,6 +247,13 @@
     {
       "id": "metastasis",
       "question": "I have had cancer before and now have bone pain. Could it have spread to the bone?",
+      "also": [
+        "cancer spread to bone",
+        "secondary in bone",
+        "bone pain after cancer",
+        "pain after breast cancer",
+        "back pain cancer history"
+      ],
       "answer": "Cancers such as breast, prostate, lung, kidney and thyroid can spread to bone (metastasis); this is far more common than cancer that starts in bone. If you have had cancer, please tell your oncologist promptly about new bone pain that does not go away, pain at night, or a limp. If missed, the bone can weaken and break. Found early it is much easier to treat, for example by strengthening a weak bone with a rod or plate before it breaks, alongside radiotherapy and medicines.",
       "link": "/for-parents/",
       "reviewed": false
@@ -179,6 +261,7 @@
     {
       "id": "inherited",
       "question": "Is sarcoma inherited? Should my other children be tested?",
+      "also": [],
       "answer": "Almost never. It is extremely rare for a child's bone or soft tissue cancer to be passed down from a parent. Nothing you did, ate or missed caused it, and it is very unlikely that brothers and sisters are at risk. In a very small number of families a known genetic condition raises the risk; if your team thinks this is possible, they will arrange the right tests. Otherwise there is no need for the rest of the family to be screened.",
       "link": "/for-parents/",
       "reviewed": false
@@ -186,6 +269,11 @@
     {
       "id": "treatment-length",
       "question": "How long does treatment take for osteosarcoma or Ewing sarcoma?",
+      "also": [
+        "how long chemo",
+        "duration of chemotherapy",
+        "how many months of treatment"
+      ],
       "answer": "Treatment for a malignant bone tumour such as osteosarcoma or Ewing sarcoma usually takes about 6 to 9 months, with chemotherapy cycles before and after surgery. You will have a clear roadmap from the start: how many cycles, when surgery will be, and what kind of surgery. After treatment, regular follow-up continues for about 5 years, more often at first.",
       "link": "/for-parents/",
       "reviewed": false
@@ -193,6 +281,7 @@
     {
       "id": "after-surgery",
       "question": "When can my child walk, go to school or play sports after surgery?",
+      "also": [],
       "answer": "As a general guide, most children are up and walking with support within days to a few weeks of surgery, become independent with daily activities and return to school over the next few months, and return to routine activities like cycling within several months. More demanding sports can often follow later, once the bone and muscles are strong. The exact timeline depends on the tumour, the bone and the type of surgery, so your team will guide you.",
       "link": "/for-parents/",
       "reviewed": false
@@ -200,6 +289,10 @@
     {
       "id": "chemo-fever",
       "question": "My child has fever during chemotherapy. What should I do?",
+      "also": [
+        "fever chemo",
+        "temperature during chemotherapy"
+      ],
       "answer": "A fever during chemotherapy can be an emergency, because chemotherapy lowers the body's ability to fight infection. Contact your treating oncology team or go to the nearest hospital emergency department straight away, without waiting to see if it settles. Ask your team at the start of treatment who to call, day or night.",
       "link": "/for-parents/",
       "reviewed": false
@@ -207,6 +300,7 @@
     {
       "id": "fertility",
       "question": "Will chemotherapy affect fertility?",
+      "also": [],
       "answer": "Some chemotherapy can affect future fertility. For teenagers and young adults, please ask the team about fertility preservation before treatment starts, as options are best discussed early.",
       "link": "/for-parents/",
       "reviewed": false
@@ -214,6 +308,7 @@
     {
       "id": "counselling",
       "question": "We are struggling emotionally. Is counselling available?",
+      "also": [],
       "answer": "Cancer affects the whole family, and it is normal to feel shock, fear and guilt. Counselling with a psychologist can be arranged for the patient and for family members at any stage. Asking for it is a sign of strength, not weakness. Many families also find it helps to keep the decision circle small: a few main decision-makers stay close to the team and share news with others as they choose.",
       "link": "/for-parents/",
       "reviewed": false
@@ -221,8 +316,1102 @@
     {
       "id": "contact",
       "question": "How do I get an appointment or contact Dr Suraj Hindiskere and the SarcomaHub team?",
+      "also": [
+        "appointment",
+        "book consultation",
+        "phone number",
+        "meet doctor"
+      ],
       "answer": "You can message the SarcomaHub team on WhatsApp at +91 9111 60 9222, email sarcomahub@gmail.com, or use the form on the Get in touch page. Please bring or send your X-rays, MRI and any biopsy reports. If someone is unwell, call SPARSH Hospital on 080 61 222 000 or go to the nearest hospital.",
       "link": "/get-in-touch/",
+      "reviewed": false
+    },
+    {
+      "id": "painless-lump",
+      "question": "My lump does not hurt. Does that mean it is harmless?",
+      "also": [
+        "painless swelling",
+        "lump no pain"
+      ],
+      "answer": "Not necessarily. Many soft tissue sarcomas are painless, especially early on, so the absence of pain does not rule out a tumour. What matters more is the size (larger than 5 cm), whether it is deep under the muscle, and whether it is growing. A lump with any of these features should be checked with an MRI by a specialist, even if it does not hurt.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "lipoma",
+      "question": "Is my lump just a lipoma (fatty lump)?",
+      "also": [
+        "fatty lump",
+        "lipoma or sarcoma",
+        "fat tumour"
+      ],
+      "answer": "Lipomas are very common, harmless fatty lumps, usually soft, painless, slow-growing and just under the skin. A low-grade fat-containing sarcoma (liposarcoma) can look and feel similar, especially when it is large or deep in the muscle. A small, soft lump just under the skin that has not changed for years is usually a lipoma. A lump larger than 5 cm, deep, firm or growing should have an MRI before anyone removes it.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "night-pain",
+      "question": "Why is bone pain at night a warning sign?",
+      "also": [
+        "pain wakes me at night",
+        "night pain leg",
+        "bone pain at night"
+      ],
+      "answer": "Pain from strains and sports injuries usually eases with rest. Pain from a bone tumour often continues or gets worse at rest and at night, and may wake the person from sleep. Bone pain that lasts more than a few weeks, is worse at night, or comes with swelling or a limp should be checked with an X-ray, and an MRI if the X-ray is not clear.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "growing-pains",
+      "question": "My child has leg pain. Is it growing pains or something serious?",
+      "also": [
+        "growing pains",
+        "child leg pain",
+        "son knee pain"
+      ],
+      "answer": "Growing pains are common, usually affect both legs, come in the evening, and are gone by morning with no limp or swelling. Be more careful if the pain is in one leg only, keeps coming back in the same spot, wakes your child at night, causes a limp, or comes with swelling. In that case please see a doctor and ask for an X-ray of the painful area. Most of the time it is not cancer, but an X-ray is a simple first check.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "teen-knee-pain",
+      "question": "My teenager has knee pain and swelling. Could it be a bone tumour?",
+      "also": [
+        "knee pain teenager",
+        "swelling above knee",
+        "pain around knee young"
+      ],
+      "answer": "Most knee pain in teenagers is from sport, growth or overuse. However, the bones around the knee are the most common site for osteosarcoma, which peaks in the teenage years. Pain that persists for more than a few weeks, worsens at night, or comes with swelling or a limp should be checked with an X-ray of the knee, including the thigh bone above it. If anything is unusual, an MRI and a specialist opinion are the next steps.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "after-injury",
+      "question": "I noticed a swelling after an injury. Could it still be a tumour?",
+      "also": [
+        "swelling after fall",
+        "lump after injury",
+        "hurt my leg and now swelling"
+      ],
+      "answer": "An injury can cause a bruise or blood collection that settles over a few weeks. Sometimes, though, an injury simply draws attention to a lump that was already there; injury does not cause sarcoma. If a swelling has not gone down within about 4 to 6 weeks, or is getting bigger, please have it checked with an MRI.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "recurrent-lump",
+      "question": "My lump came back after it was removed. What should I do?",
+      "also": [
+        "lump came back",
+        "recurred after surgery",
+        "regrown after removal"
+      ],
+      "answer": "A lump that comes back after removal is a warning sign and should be seen by a bone and soft tissue tumour specialist soon. Please bring the previous operation details and, most importantly, the histopathology (biopsy) report and slides or blocks if you can get them. The specialist will usually arrange an MRI and a review of the original slides by an oncopathologist before planning further treatment.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "pathological-fracture",
+      "question": "Can a bone tumour cause a fracture?",
+      "also": [
+        "bone broke easily",
+        "fracture through tumour",
+        "weak bone break"
+      ],
+      "answer": "Yes. A tumour, cyst or cancer deposit can weaken a bone so that it breaks after a minor fall or even normal activity. This is called a pathological fracture. If a bone breaks more easily than expected, doctors should look for an underlying cause with X-rays and sometimes an MRI or biopsy before fixing it, because the treatment plan depends on what caused the weakness.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "systemic-symptoms",
+      "question": "Can sarcoma cause fever, weight loss or tiredness?",
+      "also": [
+        "fever and bone pain",
+        "weight loss lump",
+        "feeling tired with lump"
+      ],
+      "answer": "Most bone and soft tissue tumours cause local symptoms such as a lump, pain or swelling. Some, such as Ewing sarcoma and cancers that have spread, can also cause fever, tiredness, weight loss or night sweats. These symptoms have many common causes, but together with bone pain or a lump they are a reason to see a doctor promptly.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "which-doctor",
+      "question": "Which doctor should I see for a bone or soft tissue tumour?",
+      "also": [
+        "which specialist",
+        "orthopaedic oncologist",
+        "musculoskeletal oncology surgeon"
+      ],
+      "answer": "The right specialist is an orthopaedic oncologist (also called a musculoskeletal or bone tumour surgeon), working with a team that includes medical and radiation oncologists, radiologists and an oncopathologist. Ideally this team should see you before any biopsy or surgery is done. You can contact the SarcomaHub team on WhatsApp +91 9111 60 9222 for an appointment or opinion.",
+      "link": "/get-in-touch/",
+      "reviewed": false
+    },
+    {
+      "id": "ultrasound-enough",
+      "question": "Is an ultrasound enough to check my lump?",
+      "also": [
+        "ultrasound lump",
+        "USG enough",
+        "sonography lump"
+      ],
+      "answer": "An ultrasound is a useful first test for small lumps just under the skin. For a lump that is deep, larger than 5 cm, growing, or unclear on ultrasound, an MRI (usually with contrast) is needed. The MRI shows exactly what the lump is made of and how it relates to muscles, nerves and blood vessels, which is essential for planning a biopsy or surgery.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "xray-normal",
+      "question": "My X-ray is normal but the pain continues. What next?",
+      "also": [
+        "normal x-ray still pain",
+        "x-ray clear but pain"
+      ],
+      "answer": "An early bone tumour, a soft tissue tumour, or a problem in the bone marrow may not show on a plain X-ray. If pain continues for more than a few weeks, is worse at night, or there is swelling or a limp, ask your doctor about an MRI of the area.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "mri-contrast",
+      "question": "Is the MRI contrast injection safe? What if I am claustrophobic?",
+      "also": [
+        "MRI dye",
+        "gadolinium",
+        "scared of MRI",
+        "MRI with contrast safe"
+      ],
+      "answer": "MRI uses magnets, not radiation. The contrast (dye) injection is safe for most people; tell the team if you have kidney disease, previous reactions to contrast, or are pregnant. If you are anxious in closed spaces, tell the scan centre in advance: they can explain each step, let someone stay with you, and sometimes give mild sedation. Young children may need sedation or a short anaesthetic to keep still.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "ct-chest",
+      "question": "Why do I need a CT scan of the chest?",
+      "also": [
+        "chest CT",
+        "lung scan",
+        "why scan lungs"
+      ],
+      "answer": "The lungs are the most common place for bone and soft tissue sarcomas to spread. A CT scan of the chest is the standard test to check for small deposits that a chest X-ray could miss. It is part of staging, which helps the team choose the right treatment, and is repeated during follow-up.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "pet-ct",
+      "question": "Do I need a PET-CT scan?",
+      "also": [
+        "PET scan",
+        "PET CT needed"
+      ],
+      "answer": "Not everyone does. A PET-CT is a whole-body scan that shows active disease and can help with staging in some sarcomas, such as Ewing sarcoma, rhabdomyosarcoma and high-grade tumours, or to check response to chemotherapy. Your team will advise whether it adds useful information in your case; for some tumours a CT chest and bone scan are enough.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "bone-scan",
+      "question": "What is a bone scan?",
+      "also": [
+        "bone scintigraphy",
+        "whole body bone scan"
+      ],
+      "answer": "A bone scan uses a small injection of a radioactive tracer that collects where bone is active. It helps look for tumour deposits in other bones. You lie still under a camera for a while a few hours after the injection. The radiation dose is small, and the tracer leaves the body within a day or two.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "fnac",
+      "question": "Is FNAC enough to diagnose a sarcoma?",
+      "also": [
+        "FNAC",
+        "fine needle aspiration",
+        "needle test enough"
+      ],
+      "answer": "Usually not. FNAC (fine needle aspiration cytology) collects only loose cells, which is often not enough to identify the exact type and grade of a sarcoma. A core needle biopsy, which takes small cylinders of tissue, is the standard. It should be planned by the treating team, after an MRI, so the needle track can be removed later with the tumour.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "inconclusive-biopsy",
+      "question": "My biopsy report is inconclusive. What now?",
+      "also": [
+        "biopsy not clear",
+        "report inconclusive",
+        "repeat biopsy"
+      ],
+      "answer": "This happens sometimes, because sarcomas are rare and the sample may be small. Options include sending the slides and blocks to an oncopathologist for review, extra stains or molecular tests on the same tissue, or a repeat biopsy planned with the MRI. Your team will decide which is best; a clear diagnosis is worth the wait because it decides the whole treatment.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "grade",
+      "question": "What does the grade of a sarcoma mean?",
+      "also": [
+        "low grade high grade",
+        "grade 1 2 3",
+        "what is grade"
+      ],
+      "answer": "The grade describes how abnormal the tumour cells look under the microscope and how quickly they are likely to grow and spread. Low-grade tumours tend to grow slowly and rarely spread; high-grade tumours grow faster and are more likely to spread, so they often need chemotherapy or radiotherapy as well as surgery. Grade is one of the most important factors in planning treatment.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "stage",
+      "question": "What does the stage of a sarcoma mean?",
+      "also": [
+        "stage 1 2 3 4",
+        "what stage",
+        "staging"
+      ],
+      "answer": "The stage describes how big the tumour is, its grade, and whether it has spread to other parts of the body such as the lungs or other bones. It is worked out from the MRI, the biopsy and the staging scans. Your team uses the stage to plan treatment and to explain what to expect.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "slide-review",
+      "question": "Should I get my biopsy slides reviewed again?",
+      "also": [
+        "second opinion pathology",
+        "slide review",
+        "block review"
+      ],
+      "answer": "For a rare tumour like sarcoma, a review of the slides and paraffin blocks by an experienced oncopathologist is often recommended, especially if the diagnosis is unclear, unusual, or was made at a centre that rarely sees sarcomas. Ask the laboratory for your slides and blocks; they can be couriered for review.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "blood-tests",
+      "question": "Can a blood test diagnose sarcoma?",
+      "also": [
+        "blood test cancer",
+        "ALP LDH",
+        "tumour marker"
+      ],
+      "answer": "No blood test can diagnose or rule out a sarcoma. Routine blood tests are done to check general health before treatment, and some, such as alkaline phosphatase (ALP) or LDH, may be raised in certain bone tumours and help follow progress. The diagnosis itself needs imaging and a biopsy.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "urgency",
+      "question": "How quickly should treatment start?",
+      "also": [
+        "how urgent",
+        "can I wait",
+        "delay treatment few weeks"
+      ],
+      "answer": "Investigations for a suspected sarcoma should be done promptly, usually within a few weeks, and treatment planned soon after the diagnosis is confirmed. A short wait to get a proper biopsy and a specialist plan is much better than rushing into unplanned surgery. Please discuss timing with your team rather than delaying on your own.",
+      "link": "/understanding-sarcoma/#learn-diagnosis",
+      "reviewed": false
+    },
+    {
+      "id": "osteochondroma",
+      "question": "What is an osteochondroma?",
+      "also": [
+        "bony bump near knee",
+        "exostosis",
+        "bone outgrowth"
+      ],
+      "answer": "An osteochondroma is the most common benign bone tumour: a bony bump with a cartilage cap, usually near the knee or shoulder, appearing in childhood or the teenage years. Most need no treatment and are simply watched. Surgery is considered if it causes pain, presses on nerves or tendons, or limits movement. Growth or new pain after growth has stopped in adulthood should be checked by a specialist.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "enchondroma",
+      "question": "What is an enchondroma?",
+      "also": [
+        "cartilage tumour in bone",
+        "enchondroma finger"
+      ],
+      "answer": "An enchondroma is a benign cartilage tumour inside a bone, often found by chance on an X-ray, commonly in the hand bones, thigh or upper arm. Most need only observation with occasional imaging. New pain without injury, or growth on scans, should be reviewed by a specialist, because a few in large bones can behave like a low-grade chondrosarcoma.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "bone-cyst",
+      "question": "What is a simple (unicameral) bone cyst?",
+      "also": [
+        "bone cyst child",
+        "fluid filled cyst bone",
+        "UBC"
+      ],
+      "answer": "A simple bone cyst is a benign, fluid-filled hollow in a bone, most often in the upper arm or thigh of a child. It is not cancer, but it can weaken the bone and cause a fracture. Treatment depends on its size and site: some are watched, while others are treated with injections, curettage and bone graft, or fixation to strengthen the bone.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "abc",
+      "question": "What is an aneurysmal bone cyst (ABC)?",
+      "also": [
+        "aneurysmal bone cyst",
+        "ABC bone"
+      ],
+      "answer": "An aneurysmal bone cyst is a benign, blood-filled cyst that can grow quickly and expand the bone, usually in children and young adults. It is not cancer, but it can cause pain, swelling and fractures, and can come back after treatment. A biopsy is often needed to rule out other tumours that can look similar. Treatment is usually curettage with bone graft or cement, and sometimes injections.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "osteoid-osteoma",
+      "question": "What is an osteoid osteoma?",
+      "also": [
+        "night pain relieved by painkillers",
+        "osteoid osteoma"
+      ],
+      "answer": "An osteoid osteoma is a small benign bone tumour, usually in children and young adults, that causes pain which is typically worse at night and often eases with anti-inflammatory painkillers. It is not cancer and does not spread. It is usually diagnosed with a CT scan and treated by destroying it with a needle using heat (radiofrequency ablation), a minimally invasive day procedure.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "fibrous-dysplasia",
+      "question": "What is fibrous dysplasia?",
+      "also": [
+        "fibrous dysplasia bone"
+      ],
+      "answer": "Fibrous dysplasia is a benign condition in which normal bone is replaced by fibrous tissue, making it weaker. It can affect one bone or several. Many people need only monitoring. Treatment, such as surgery to strengthen the bone, is considered if there is pain, deformity or a risk of fracture.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "nof",
+      "question": "What is a non-ossifying fibroma (fibrous cortical defect)?",
+      "also": [
+        "non ossifying fibroma",
+        "NOF",
+        "fibrous cortical defect"
+      ],
+      "answer": "A non-ossifying fibroma is a very common, harmless bone lesion in children and teenagers, usually found by chance on an X-ray near the knee. Most heal on their own as the child grows and need no treatment. Large ones that weaken the bone may occasionally need treatment to prevent a fracture.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "desmoid",
+      "question": "What is a desmoid tumour?",
+      "also": [
+        "desmoid",
+        "aggressive fibromatosis"
+      ],
+      "answer": "A desmoid tumour (aggressive fibromatosis) grows from connective tissue. It does not spread to other organs, but it can grow into nearby tissues and come back after surgery. Today many desmoid tumours are first watched with regular MRI scans, because some stop growing or shrink on their own. Medicines, and sometimes surgery or radiotherapy, are used if it grows or causes symptoms.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "schwannoma",
+      "question": "What is a nerve sheath tumour (schwannoma or neurofibroma)?",
+      "also": [
+        "schwannoma",
+        "neurofibroma",
+        "nerve tumour",
+        "tingling when pressing lump"
+      ],
+      "answer": "Schwannomas and neurofibromas are usually benign tumours arising from the covering of a nerve. Pressing on them may cause tingling along the nerve. Many are simply watched; if they cause symptoms, they can often be removed carefully while preserving the nerve. Rapid growth or new pain, especially in someone with neurofibromatosis, should be checked by a specialist because rarely they can become malignant.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "vascular",
+      "question": "What is a haemangioma or vascular malformation?",
+      "also": [
+        "hemangioma",
+        "vascular malformation",
+        "blood vessel lump"
+      ],
+      "answer": "These are benign lumps made of blood vessels. They can swell, change in size with activity, or ache. An MRI usually identifies them. Many need no treatment; painful ones can be treated with injections (sclerotherapy), embolisation or, sometimes, surgery.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "tgct",
+      "question": "What is tenosynovial giant cell tumour (PVNS)?",
+      "also": [
+        "PVNS",
+        "pigmented villonodular synovitis",
+        "TGCT",
+        "giant cell tumour tendon sheath"
+      ],
+      "answer": "Tenosynovial giant cell tumour, previously called PVNS, is a benign growth of the lining of a joint or tendon sheath, most often in the knee, hip, ankle or fingers. It can cause swelling, pain, stiffness and bleeding into the joint, and can come back after treatment. Treatment is usually surgical removal, sometimes with medicines for tumours that are widespread or keep coming back.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "synovial-sarcoma",
+      "question": "What is synovial sarcoma?",
+      "also": [
+        "synovial sarcoma"
+      ],
+      "answer": "Synovial sarcoma is a soft tissue sarcoma that most often affects adolescents and young adults, usually near a large joint such as the knee, though it does not actually start in the joint. It may grow slowly and can be painful or painless, so it is sometimes mistaken for a benign lump. Treatment is planned by a sarcoma team and usually involves surgery, often with radiotherapy, and sometimes chemotherapy.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "liposarcoma",
+      "question": "What is liposarcoma?",
+      "also": [
+        "liposarcoma",
+        "fat cancer"
+      ],
+      "answer": "Liposarcoma is a sarcoma arising from fat cells, mostly in adults, often in the thigh or deep inside the abdomen. There are several subtypes: well-differentiated (low-grade) forms grow slowly and rarely spread, while others behave more aggressively. Surgery is the main treatment, sometimes combined with radiotherapy or chemotherapy depending on the subtype.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "ups",
+      "question": "What is undifferentiated pleomorphic sarcoma (UPS)?",
+      "also": [
+        "UPS",
+        "pleomorphic sarcoma",
+        "MFH"
+      ],
+      "answer": "Undifferentiated pleomorphic sarcoma is one of the more common soft tissue sarcomas in older adults, usually presenting as a growing, deep lump in the thigh or arm. It is usually high grade. Treatment is wide surgical removal, usually with radiotherapy before or after surgery, and sometimes chemotherapy.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "rhabdo",
+      "question": "What is rhabdomyosarcoma?",
+      "also": [
+        "rhabdomyosarcoma",
+        "child muscle cancer"
+      ],
+      "answer": "Rhabdomyosarcoma is the most common soft tissue sarcoma in children. It can arise in many places, including the head and neck, bladder area and limbs. It is treated by a children's cancer team with chemotherapy, combined with surgery and/or radiotherapy. Many children are cured, depending on the subtype and stage.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "retroperitoneal",
+      "question": "What is a retroperitoneal sarcoma?",
+      "also": [
+        "sarcoma in abdomen",
+        "retroperitoneum",
+        "tummy swelling sarcoma"
+      ],
+      "answer": "A retroperitoneal sarcoma grows deep at the back of the abdomen, often silently until it is large. The most common type is liposarcoma. These tumours are best treated at specialist centres, because the first operation, often removing the tumour together with nearby organs, gives the best chance of control.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "chordoma",
+      "question": "What is a chordoma?",
+      "also": [
+        "chordoma",
+        "sacrum tumour",
+        "tailbone tumour"
+      ],
+      "answer": "A chordoma is a rare, slow-growing bone cancer that usually arises in the sacrum (base of the spine) or the base of the skull. It can cause pain, numbness or changes in bladder and bowel function. Treatment is careful surgical removal, often with high-dose radiotherapy such as proton or carbon ion therapy, by a specialist team.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "myeloma",
+      "question": "What is multiple myeloma and how does it affect bones?",
+      "also": [
+        "myeloma",
+        "plasma cell cancer bones"
+      ],
+      "answer": "Multiple myeloma is a cancer of plasma cells in the bone marrow. It can cause bone pain, weak bones that break easily, kidney problems, anaemia and high calcium. It is treated mainly with medicines by a haematologist. Orthopaedic surgery helps when bones are at risk of breaking or have broken, and radiotherapy can relieve pain.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "gct-denosumab",
+      "question": "How is giant cell tumour of bone treated? What is denosumab?",
+      "also": [
+        "denosumab",
+        "GCT treatment",
+        "giant cell tumour injection"
+      ],
+      "answer": "Most giant cell tumours are treated with extended curettage, keeping the patient's own joint. When a tumour is very large or in a difficult place, an injection medicine called denosumab may be used to shrink and harden it before surgery, or occasionally as the main treatment. It is given under specialist supervision, with calcium and vitamin D and regular dental checks.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "gct-recurrence",
+      "question": "Can a giant cell tumour come back after surgery?",
+      "also": [
+        "giant cell tumour recurrence",
+        "GCT come back"
+      ],
+      "answer": "Yes. Giant cell tumour can come back at the same site, most often within the first two to three years, which is why regular X-rays or scans are important after treatment. A recurrence can usually be treated again, often with further curettage. Rarely it spreads to the lungs, so a chest X-ray or CT is part of follow-up.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "chemo-before-surgery",
+      "question": "Why is chemotherapy given before surgery?",
+      "also": [
+        "neoadjuvant chemotherapy",
+        "chemo first then surgery"
+      ],
+      "answer": "For tumours such as osteosarcoma and Ewing sarcoma, chemotherapy before surgery treats tiny deposits elsewhere in the body that scans cannot see, and often shrinks the tumour and firms up its edges. This makes it safer to remove with a clear margin while saving the limb. The amount of tumour killed, seen under the microscope after surgery, also tells the team how well the chemotherapy worked.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "chemo-how",
+      "question": "How is chemotherapy given? What is a chemo port?",
+      "also": [
+        "chemo port",
+        "PICC line",
+        "chemo cycles",
+        "how many cycles"
+      ],
+      "answer": "Chemotherapy is usually given into a vein in cycles, with rest periods in between so the body can recover; for bone sarcomas each cycle may need a hospital stay of a few days. Many patients have a port or PICC line, a thin tube placed into a large vein, so that repeated needle pricks are not needed. The number of cycles depends on the tumour type and the treatment plan.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "hair-loss",
+      "question": "Will chemotherapy make my hair fall out?",
+      "also": [
+        "hair loss chemo",
+        "baldness chemo"
+      ],
+      "answer": "Many of the chemotherapy medicines used for sarcoma cause hair loss, usually starting two to three weeks after treatment begins. It is temporary: hair almost always grows back after treatment ends, sometimes with a different texture at first. Scarves, caps or wigs can help, and many children cope with it better than parents expect.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "diet-chemo",
+      "question": "What should my child eat during chemotherapy?",
+      "also": [
+        "diet during chemo",
+        "food chemo",
+        "nutrition cancer"
+      ],
+      "answer": "Aim for regular, freshly cooked, well-washed food with enough protein (dal, eggs, milk, paneer, chicken or fish) and plenty of fluids. When blood counts are low, avoid raw salads, street food, unpasteurised milk and food left out for long, to reduce infection risk. Small frequent meals help with nausea. Ask your team before starting any supplements, herbal products or special diets, as some interact with chemotherapy.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "chemo-response",
+      "question": "What does the chemotherapy response or necrosis percentage mean?",
+      "also": [
+        "necrosis percentage",
+        "good responder",
+        "response to chemo report"
+      ],
+      "answer": "After surgery, the pathologist examines the removed tumour to see how much of it was killed by chemotherapy, reported as a necrosis percentage. In osteosarcoma, 90% or more is called a good response. This result helps the team understand how the tumour is behaving and plan the chemotherapy after surgery. A lower figure does not mean treatment has failed; your team will explain what it means for you.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "radio-timing",
+      "question": "Is radiotherapy given before or after surgery?",
+      "also": [
+        "preoperative radiotherapy",
+        "radiation after surgery"
+      ],
+      "answer": "Both are used. Radiotherapy before surgery uses a lower dose and a smaller area, and may make the tumour easier to remove, but wounds take longer to heal. Radiotherapy after surgery has fewer wound problems but needs a higher dose and can cause more long-term stiffness and swelling. Your team chooses based on the tumour type, its location and other treatment.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "proton",
+      "question": "What is proton therapy and do I need it?",
+      "also": [
+        "proton beam",
+        "particle therapy"
+      ],
+      "answer": "Proton therapy is a type of radiotherapy that stops more precisely at the tumour and spares more surrounding tissue. It is mainly helpful for tumours near critical structures, such as the spine, skull base or pelvis, and for some children. It is available at only a few centres in India. Most sarcomas are treated well with standard modern radiotherapy; your radiation oncologist will advise.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "amputation-when",
+      "question": "When is amputation still needed?",
+      "also": [
+        "amputation needed",
+        "cut the leg",
+        "why amputation"
+      ],
+      "answer": "Today most patients keep their limb. Amputation may still be the safest choice when the tumour involves the main nerves or blood vessels so that a working limb cannot be saved, after a severe infection or complication, or when the tumour has come back in a way that cannot be removed otherwise. With a good artificial limb many people walk, work and play sport after an amputation. Your surgeon will explain the options openly.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "rotationplasty",
+      "question": "What is a rotationplasty?",
+      "also": [
+        "rotationplasty",
+        "van nes"
+      ],
+      "answer": "Rotationplasty is an operation sometimes used for young children with a tumour around the knee. The knee region is removed, and the lower leg is rotated and joined to the thigh so the ankle works as a new knee. With a special prosthesis, children can be very active, including running and sports. It looks unusual, so families need time and good counselling to decide.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "artificial-limb",
+      "question": "How does life look after an amputation?",
+      "also": [
+        "prosthetic leg",
+        "artificial limb",
+        "after amputation"
+      ],
+      "answer": "After the wound heals, a prosthetist fits an artificial limb and physiotherapy teaches walking with it. Many people return to school, work, driving and sport. Modern limbs are light and can be adjusted as children grow. Phantom sensations are common and usually improve with time and treatment.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "expandable",
+      "question": "What is an expandable (growing) prosthesis for children?",
+      "also": [
+        "growing implant",
+        "extendable prosthesis",
+        "child implant growth"
+      ],
+      "answer": "When a tumour near a growth plate is removed in a growing child, the leg on that side may end up shorter. An expandable prosthesis can be lengthened as the child grows, sometimes without further open surgery using a magnet-driven mechanism. It helps keep the legs a similar length, although further operations may still be needed over the years.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "megaprosthesis-life",
+      "question": "How long does a megaprosthesis last?",
+      "also": [
+        "implant lifespan",
+        "megaprosthesis revision",
+        "how many years implant"
+      ],
+      "answer": "Many megaprostheses work well for 10 years or more, but they can loosen, wear, break or become infected over time, and some patients will need further surgery (revision) later in life. Regular follow-up, keeping a healthy weight, avoiding high-impact activities and treating infections promptly help the implant last longer.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "implant-infection",
+      "question": "How can I reduce the risk of infection in my implant?",
+      "also": [
+        "implant infection",
+        "prosthesis infection signs",
+        "antibiotics before dental work"
+      ],
+      "answer": "Keep the wound clean until healed, keep diabetes under control if present, and treat skin, dental and urinary infections promptly. Contact your team quickly if the area becomes red, hot, swollen or painful, or if the wound leaks fluid or you have a fever. Ask your surgeon whether you need antibiotics before dental or other procedures, as advice differs between centres.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "hospital-stay",
+      "question": "How long is the hospital stay after tumour surgery?",
+      "also": [
+        "days in hospital",
+        "how long admitted"
+      ],
+      "answer": "It depends on the operation. After curettage or excision of a small tumour, many people go home in 2 to 4 days. After a major limb-saving operation with a megaprosthesis, the stay is often about 5 to 10 days, and longer after pelvic surgery. Your team will give you an estimate for your operation.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "surgery-risks",
+      "question": "What are the risks of tumour surgery?",
+      "also": [
+        "is surgery risky",
+        "complications of surgery",
+        "is the operation safe"
+      ],
+      "answer": "Like any major operation, tumour surgery carries risks, including wound healing problems, infection, bleeding, blood clots, and injury to nearby nerves or blood vessels. Implants can loosen, wear or become infected over time, and the tumour can occasionally come back. Your surgeon will explain the specific risks of your operation and how they are reduced, and you can ask questions before agreeing to it.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "surgery-duration",
+      "question": "How long does tumour surgery take?",
+      "also": [
+        "operation time",
+        "hours of surgery"
+      ],
+      "answer": "Small operations may take 1 to 2 hours. Major limb-saving surgery with reconstruction commonly takes 3 to 6 hours, and complex pelvic or custom-implant operations can take longer. Time is spent on careful planning, anaesthesia and protecting nerves and vessels, so a long operation is not a sign of a problem.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "blood-transfusion",
+      "question": "Will I need a blood transfusion during surgery?",
+      "also": [
+        "blood needed surgery",
+        "arrange blood donors"
+      ],
+      "answer": "Major bone tumour operations can involve significant blood loss, so blood is usually kept ready and a transfusion may be needed. The team will tell you how many units to arrange and whether donors are needed. Smaller operations often need none.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "physio",
+      "question": "Why is physiotherapy so important after surgery?",
+      "also": [
+        "physiotherapy",
+        "exercises after surgery",
+        "rehab"
+      ],
+      "answer": "Physiotherapy restores movement, strength and walking after surgery, and is as important as the operation itself for the final result. Exercises usually start within days, guided by the team. Doing them regularly at home for many months makes a real difference to how well the limb works.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "walking-mega",
+      "question": "When can I walk after a megaprosthesis?",
+      "also": [
+        "walking after knee replacement tumour",
+        "weight bearing implant"
+      ],
+      "answer": "Many patients stand and start walking with support within a few days of a megaprosthesis, gradually moving from a walker to crutches to a stick over weeks to months. Bending the knee and strengthening the thigh muscles take time and steady physiotherapy. Your surgeon will tell you how much weight to put on the leg, as it depends on how the implant was fixed and how much muscle was removed.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "wound-care",
+      "question": "How do I care for the wound after surgery?",
+      "also": [
+        "wound care",
+        "stitches",
+        "dressing after surgery",
+        "when to remove stitches"
+      ],
+      "answer": "Keep the dressing clean and dry and follow your team's instructions on when to change it. Stitches or staples are usually removed after about 2 to 3 weeks, sometimes later after radiotherapy or long incisions. Do not apply creams, powders or home remedies. Contact the team if the wound becomes red, swollen, very painful, leaks fluid, opens, or if you develop a fever.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "pain-control",
+      "question": "How is pain controlled during treatment?",
+      "also": [
+        "painkillers",
+        "pain relief cancer",
+        "severe pain"
+      ],
+      "answer": "Pain can almost always be controlled well. Teams use a step-by-step approach, from paracetamol and anti-inflammatory medicines to stronger painkillers such as morphine when needed, along with nerve blocks after surgery. Take medicines as prescribed, and tell the team if pain is not controlled; you should not have to put up with it. A sudden increase in pain, especially in a bone, should be reported promptly.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "stop-treatment",
+      "question": "What happens if we stop or delay chemotherapy midway?",
+      "also": [
+        "stop chemo",
+        "skip chemo",
+        "delay cycles",
+        "leave treatment"
+      ],
+      "answer": "Stopping or delaying planned chemotherapy can allow the cancer to grow or spread and can lower the chance of cure. If side effects, costs, travel or anything else make treatment hard to continue, please talk openly with your team: doses, support and schedules can often be adjusted. Please do not stop on your own.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "positive-margin",
+      "question": "What does a positive margin mean?",
+      "also": [
+        "margin positive",
+        "tumour at edge",
+        "margins involved"
+      ],
+      "answer": "A positive margin means tumour cells were found at the edge of the tissue removed, so some may have been left behind. This raises the risk of the tumour coming back at that site. The team may recommend further surgery to remove more tissue, radiotherapy, or both, depending on the tumour type and location.",
+      "link": "/understanding-sarcoma/#learn-surgery",
+      "reviewed": false
+    },
+    {
+      "id": "lung-mets",
+      "question": "What if the sarcoma has spread to the lungs?",
+      "also": [
+        "lung metastasis",
+        "spread to lungs",
+        "nodules in lungs"
+      ],
+      "answer": "Spread to the lungs is serious but not always the end of curative treatment. In some sarcomas, especially osteosarcoma, a limited number of lung nodules can be removed surgically along with chemotherapy, and some patients are still cured. Other options include chemotherapy, targeted medicines, and radiotherapy. Your team will explain what is possible in your situation.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "recurrence-signs",
+      "question": "What signs should I watch for after treatment?",
+      "also": [
+        "signs of recurrence",
+        "cancer coming back symptoms"
+      ],
+      "answer": "Tell your team promptly about a new lump or swelling near the operated area, new or increasing pain, especially at night, a persistent cough or breathlessness, unexplained weight loss, or problems with the wound or implant. Most new aches are not recurrence, but it is better to check. Keep all scheduled follow-up scans even when you feel well.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "follow-up",
+      "question": "How often are follow-up visits after treatment?",
+      "also": [
+        "follow up schedule",
+        "check ups after treatment",
+        "how long follow up"
+      ],
+      "answer": "For malignant tumours, follow-up is usually every 3 months for the first 2 to 3 years, then every 6 months up to 5 years, and then once a year. Visits include an examination, X-ray or MRI of the operated area, and a chest X-ray or CT. Benign tumours that can come back, such as giant cell tumour, also need regular checks. Your team will give you a personal schedule.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "survival-osteo",
+      "question": "What is the survival rate for osteosarcoma?",
+      "also": [
+        "osteosarcoma survival",
+        "chances of cure osteosarcoma",
+        "prognosis osteosarcoma"
+      ],
+      "answer": "With modern chemotherapy and surgery, roughly 6 to 7 out of 10 people with osteosarcoma that has not spread at diagnosis are long-term survivors. The chances are lower when it has already spread, though some are still cured. These are averages from large groups; an individual's outlook depends on many factors, including response to chemotherapy, so please discuss your own situation with your team.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "fertility-after",
+      "question": "Can patients have children after chemotherapy?",
+      "also": [
+        "pregnancy after chemo",
+        "fertility after treatment",
+        "have babies later"
+      ],
+      "answer": "Many survivors go on to have healthy children. Some chemotherapy can reduce fertility, so teenagers and adults should ask about sperm banking or egg or ovarian tissue preservation before treatment starts. Children born to survivors do not have a higher risk of cancer from their parent's treatment. Women are usually advised to avoid pregnancy during treatment and for a period after; ask your oncologist how long.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "school",
+      "question": "Can my child go to school during treatment?",
+      "also": [
+        "school during chemo",
+        "studies during treatment"
+      ],
+      "answer": "During intensive chemotherapy, attending school is often difficult because of infection risk and hospital stays, so many families arrange home study or reduced attendance. Most children return to school after treatment, often within a few months of surgery. Tell the school about the illness so teachers can support your child and avoid infections in class, such as chickenpox, being missed.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "sports-after",
+      "question": "Can I play sports after limb-saving surgery?",
+      "also": [
+        "sports after megaprosthesis",
+        "running after surgery",
+        "gym after implant"
+      ],
+      "answer": "Low-impact activities such as walking, swimming, cycling and light gym work are usually encouraged once healed. High-impact and contact sports, such as running, jumping, football or cricket, put more stress on implants and grafts and are often discouraged or limited. Your surgeon will advise based on your reconstruction.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "airport-mri",
+      "question": "Will my implant set off airport metal detectors? Can I have an MRI later?",
+      "also": [
+        "airport metal detector",
+        "MRI with implant",
+        "implant card",
+        "flying with implant",
+        "travel with implant"
+      ],
+      "answer": "Large metal implants may set off airport detectors; carry your discharge summary or an implant card and tell security staff. Most modern orthopaedic implants are safe in MRI scanners, although the metal can blur the pictures near it. Always tell the MRI centre about your implant and show its details.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "cause",
+      "question": "What causes sarcoma? Did we do something wrong?",
+      "also": [
+        "why did this happen",
+        "cause of bone cancer",
+        "is it my fault"
+      ],
+      "answer": "In most people, no cause is found. Sarcoma is not caused by anything a patient or parent did, ate or missed, and it is not caused by an injury. A few known risk factors include previous radiotherapy to the area, some inherited conditions such as Li-Fraumeni syndrome, neurofibromatosis and hereditary retinoblastoma, and certain bone conditions such as Paget's disease.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "injury-cause",
+      "question": "Can an injury or fall cause a bone tumour?",
+      "also": [
+        "fall caused cancer",
+        "injury caused tumour",
+        "trauma sarcoma"
+      ],
+      "answer": "No. Injuries do not cause sarcoma. Often an injury simply makes someone notice a lump or pain that was already there. This is why a swelling or pain that does not settle after an injury should still be checked.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "contagious",
+      "question": "Is sarcoma contagious? Can it spread to family members?",
+      "also": [
+        "infectious",
+        "catching cancer",
+        "spread to family"
+      ],
+      "answer": "No. Sarcoma, like other cancers, cannot be caught from another person. It is safe to hug, eat with and care for someone with sarcoma. Family members do not need to be kept apart, although people with colds or infections should avoid close contact while the patient's blood counts are low during chemotherapy.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "prevention",
+      "question": "Can sarcoma be prevented?",
+      "also": [
+        "prevent sarcoma",
+        "avoid bone cancer"
+      ],
+      "answer": "Because the cause is usually unknown, there is no proven way to prevent sarcoma. The most useful thing is early detection: getting a growing, large or deep lump, or persistent bone pain, checked early by a specialist team, before any unplanned surgery.",
+      "link": "/understanding-sarcoma/#learn-signs",
+      "reviewed": false
+    },
+    {
+      "id": "age",
+      "question": "At what age does sarcoma occur?",
+      "also": [
+        "sarcoma in elderly",
+        "adult sarcoma",
+        "sarcoma in children age"
+      ],
+      "answer": "Sarcoma can occur at any age. Osteosarcoma and Ewing sarcoma are most common in children, teenagers and young adults. Chondrosarcoma and most soft tissue sarcomas are more common in adults, including older adults. In people over 40, a destructive bone lesion is more often cancer spread from elsewhere or myeloma than a primary bone sarcoma.",
+      "link": "/understanding-sarcoma/#learn-types",
+      "reviewed": false
+    },
+    {
+      "id": "specialist-centre",
+      "question": "Should sarcoma be treated at a specialist centre?",
+      "also": [
+        "where to get treated",
+        "best hospital sarcoma",
+        "specialist centre"
+      ],
+      "answer": "Yes, where possible. Sarcoma is rare, and studies show better outcomes when the biopsy, surgery and other treatment are planned from the start by a multidisciplinary team that treats sarcoma regularly. This team includes orthopaedic oncologists, medical and radiation oncologists, radiologists, oncopathologists and physiotherapists.",
+      "link": "/get-in-touch/",
+      "reviewed": false
+    },
+    {
+      "id": "first-visit",
+      "question": "What should I bring to my first consultation?",
+      "also": [
+        "documents to bring",
+        "first appointment",
+        "what reports to carry"
+      ],
+      "answer": "Bring all X-rays, MRI and CT films or CDs and their reports, any biopsy or histopathology reports (and slides and blocks if a biopsy was done elsewhere), operation notes from any previous surgery, a list of current medicines and allergies, and any blood reports. Writing your questions down in advance helps. Bringing a family member is also useful.",
+      "link": "/get-in-touch/",
+      "reviewed": false
+    },
+    {
+      "id": "online-opinion",
+      "question": "Can I get an opinion without travelling?",
+      "also": [
+        "online consultation",
+        "send reports on WhatsApp",
+        "second opinion online"
+      ],
+      "answer": "Yes, a first opinion can often be given from reports and scan images. Message the SarcomaHub team on WhatsApp at +91 9111 60 9222 or email sarcomahub@gmail.com, describing the problem, and the team will tell you how to share your scans and reports. An examination in person is usually still needed before treatment.",
+      "link": "/get-in-touch/",
+      "reviewed": false
+    },
+    {
+      "id": "cost-schemes",
+      "question": "Is financial help available for sarcoma treatment?",
+      "also": [
+        "cost of treatment",
+        "insurance",
+        "Ayushman Bharat",
+        "financial aid",
+        "PMJAY"
+      ],
+      "answer": "Several options may help, depending on your situation: health insurance, government schemes such as Ayushman Bharat PM-JAY and state health schemes at empanelled hospitals, Chief Minister's and Prime Minister's relief funds, and charitable trusts and NGOs that support cancer patients. Ask the hospital's billing or social work team early, as approvals take time. The SarcomaHub team can guide you on WhatsApp +91 9111 60 9222.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "alternative",
+      "question": "Can Ayurveda, homeopathy or herbal medicine treat sarcoma?",
+      "also": [
+        "ayurveda cancer",
+        "homeopathy",
+        "herbal treatment",
+        "natural cure",
+        "siddha",
+        "unani",
+        "natural medicine"
+      ],
+      "answer": "There is no evidence that Ayurveda, homeopathy, herbal or other alternative treatments can cure sarcoma, and relying on them can lose precious time while the tumour grows. Some herbal products can also interact with chemotherapy or affect the liver and kidneys. If you want to use complementary approaches such as yoga or meditation for wellbeing, discuss them with your team alongside standard treatment.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "palliative",
+      "question": "What is palliative care?",
+      "also": [
+        "palliative care",
+        "end of life",
+        "comfort care"
+      ],
+      "answer": "Palliative care focuses on relieving pain and other symptoms and supporting quality of life for the patient and family. It can be given at any stage, alongside active treatment, not only at the end of life. It includes good pain control, help with breathlessness, nutrition, emotional and practical support.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "trials",
+      "question": "Are clinical trials available for sarcoma?",
+      "also": [
+        "clinical trial",
+        "new treatment research",
+        "experimental drugs"
+      ],
+      "answer": "Clinical trials test new treatments and may be an option for some patients, especially when standard treatments have not worked. Your oncologist can tell you whether a suitable trial exists in India or abroad, and what it would involve. Taking part is always voluntary.",
+      "link": "/understanding-sarcoma/#learn-treatment",
+      "reviewed": false
+    },
+    {
+      "id": "genetic-test",
+      "question": "Should our family have genetic testing?",
+      "also": [
+        "genetic test",
+        "Li Fraumeni",
+        "hereditary",
+        "family risk"
+      ],
+      "answer": "Most sarcomas are not inherited, so most families do not need genetic testing. Testing may be suggested if there are several cancers in the family at a young age, if the patient has had more than one cancer, or if there are features of a known syndrome such as Li-Fraumeni or neurofibromatosis. Your team can refer you to a genetic counsellor if needed.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "phantom-pain",
+      "question": "What is phantom limb pain?",
+      "also": [
+        "phantom pain",
+        "pain in missing leg"
+      ],
+      "answer": "After an amputation, many people feel the missing part of the limb is still there, and some feel pain in it. This is real and comes from the nerves and brain. It usually improves over months. Medicines for nerve pain, mirror therapy, physiotherapy and a well-fitting prosthesis can all help.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "anaesthesia-child",
+      "question": "Is anaesthesia safe for my child?",
+      "also": [
+        "general anaesthesia child",
+        "sedation safety"
+      ],
+      "answer": "Modern anaesthesia is very safe for children, including those having repeated scans or procedures. A specialist anaesthetist checks your child beforehand and explains fasting rules. Tell the team about any allergies, recent coughs or colds, or previous problems with anaesthesia.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "spine-mets",
+      "question": "What are the warning signs of cancer spread to the spine?",
+      "also": [
+        "back pain cancer patient",
+        "spine metastasis",
+        "spinal cord pressure"
+      ],
+      "answer": "In someone who has had cancer, new back or neck pain that is constant, worse at night or when lying down, or spreading around the chest or down the legs, should be reported promptly. Weakness or numbness in the legs, or loss of bladder or bowel control, is an emergency: go to the hospital the same day. Early treatment with radiotherapy and sometimes surgery can prevent paralysis.",
+      "link": "/for-parents/",
+      "reviewed": false
+    },
+    {
+      "id": "work-return",
+      "question": "When can I go back to work after treatment?",
+      "also": [
+        "return to work",
+        "job after surgery"
+      ],
+      "answer": "It depends on the treatment and the job. After small operations, desk work may be possible within a few weeks. After chemotherapy and major limb-saving surgery, many people return to work several months after finishing treatment, sometimes with adjusted duties. Your team can give a letter for your employer.",
+      "link": "/understanding-sarcoma/#learn-after",
+      "reviewed": false
+    },
+    {
+      "id": "second-cancer",
+      "question": "Can treatment cause another cancer later?",
+      "also": [
+        "second cancer",
+        "long term effects chemo",
+        "late effects"
+      ],
+      "answer": "Some chemotherapy medicines and radiotherapy slightly increase the risk of a second cancer many years later, and can affect the heart, kidneys, hearing or fertility. The benefit of treating the sarcoma far outweighs these risks. Long-term follow-up checks are designed to pick up such effects early.",
+      "link": "/understanding-sarcoma/#learn-after",
       "reviewed": false
     }
   ]

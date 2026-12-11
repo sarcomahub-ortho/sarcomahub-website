@@ -69,10 +69,11 @@ export function tokens(text) {
 
 const DOCS = KB.entries.map((e) => {
   // The question counts twice: it is what patients actually type.
-  const t = [...tokens(e.question), ...tokens(e.question), ...tokens(e.answer)];
+  const q = [...tokens(e.question), ...(e.also || []).flatMap(tokens)];
+  const t = [...q, ...q, ...tokens(e.answer)];
   const tf = new Map();
   for (const w of t) tf.set(w, (tf.get(w) || 0) + 1);
-  return { e, tf, len: t.length };
+  return { e, tf, len: t.length, qset: new Set(q), own: new Set(tokens(e.question)) };
 });
 const AVG = DOCS.reduce((s, d) => s + d.len, 0) / Math.max(DOCS.length, 1);
 const DF = new Map();
@@ -89,7 +90,12 @@ export function retrieve(query, k = 3) {
       const idf = Math.log(1 + (N - DF.get(w) + 0.5) / (DF.get(w) + 0.5));
       score += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * d.len) / AVG)));
     }
-    return { entry: d.e, score };
+    // coverage: share of the visitor's words found in the entry's question or its other phrasings
+    const coverage = q.length ? q.filter((w) => d.qset.has(w)).length / q.length : 0;
+    // closeness to the entry's own question, so "What is osteosarcoma?" beats "survival in osteosarcoma"
+    const shared = q.filter((w) => d.own.has(w)).length;
+    const close = shared / (q.length + d.own.size - shared || 1);
+    return { entry: d.e, score: score * (0.5 + coverage) * (1 + close), coverage };
   })
     .filter((r) => r.score > 1.0)
     .sort((a, b) => b.score - a.score)
