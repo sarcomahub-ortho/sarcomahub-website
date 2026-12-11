@@ -206,7 +206,7 @@
     rec.onerror = function (e) {
       setListening(false);
       voiceMsg.textContent = (e.error === 'not-allowed' || e.error === 'service-not-allowed')
-        ? 'Please allow the microphone for this site, or type your question.'
+        ? 'The microphone is blocked. Tap the icon to the left of the web address, allow Microphone, then reload the page. Or type your question.'
         : e.error === 'no-speech' ? 'I didn\'t hear anything. Tap the mic and try again.'
         : 'Voice input didn\'t work. Please type your question.';
     };
