@@ -2,7 +2,7 @@
 // The full site stays viewable on the workers.dev preview address.
 // To launch: set PUBLIC_LAUNCH to true.
 // The worker also answers the chatbot at /api/chat (see chatbot/README.md).
-import { redFlag, retrieve, askModel, scrub } from "./chatbot/brain.js";
+import { redFlag, retrieve, askModel, askWorkersAI, scrub } from "./chatbot/brain.js";
 
 const PUBLIC_LAUNCH = false;
 const PUBLIC_HOSTS = new Set(["sarcomahub.com", "www.sarcomahub.com"]);
@@ -57,15 +57,27 @@ async function chat(request, env, ctx) {
     reply = flag.reply;
     kind = "urgent";
   } else if (!env.MEDGEMMA_URL) {
-    // Demo mode until the MedGemma endpoint is connected: show the closest reviewed answer.
-    kind = "demo";
-    // Only show a stored answer when it clearly matches the question; otherwise say so.
-    const best = hits[0];
-    const sure = best && best.coverage >= 0.5 && best.score >= 3;
-    reply = sure
-      ? best.entry.answer
-      : "I don't have a reviewed answer to that question yet. Please message our team on WhatsApp +91 9111 60 9222 or use the Get in touch page, and we will reply.";
-    if (!sure) sources.length = 0;
+    // No MedGemma server: use free Gemma on Cloudflare Workers AI if it is switched on
+    // (CHAT_ENGINE = "free"), and fall back to the reviewed answers if that fails or the
+    // free daily allowance has run out.
+    let free = null;
+    if (env.AI && env.CHAT_ENGINE === "free") {
+      try { free = await askWorkersAI(env, history, hits); }
+      catch (e) { console.error("workers ai error", e && e.message); }
+    }
+    if (free) {
+      reply = free.reply;
+      kind = "free";
+    } else {
+      // Reviewed-answers mode: show the closest reviewed answer, only when it clearly matches.
+      kind = "demo";
+      const best = hits[0];
+      const sure = best && best.coverage >= 0.5 && best.score >= 3;
+      reply = sure
+        ? best.entry.answer
+        : "I don't have a reviewed answer to that question yet. Please message our team on WhatsApp +91 9111 60 9222 or use the Get in touch page, and we will reply.";
+      if (!sure) sources.length = 0;
+    }
   } else {
     try {
       const out = await askModel(env, history, hits);

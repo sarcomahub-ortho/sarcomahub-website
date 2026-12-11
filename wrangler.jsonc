@@ -21,12 +21,18 @@
   //   npx wrangler secret put MEDGEMMA_URL
   //   npx wrangler secret put MEDGEMMA_TOKEN
   "vars": {
-    "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it"
+    "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it",
+    // "free" = answer with Gemma 4 on Cloudflare Workers AI (free up to 10,000 Neurons a day).
+    // Any other value = reviewed answers only. A MEDGEMMA_URL secret overrides both.
+    "CHAT_ENGINE": "free"
   },
+  // Cloudflare Workers AI, used by the free option above.
+  "ai": { "binding": "AI" },
   // Pull request previews (Cloudflare runs "wrangler preview" for branches) need their own copy
   // of the settings above. Previews have no MEDGEMMA_URL secret, so they run the chat in test mode.
   "previews": {
-    "vars": { "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it" },
+    "vars": { "MEDGEMMA_MODEL": "google/medgemma-2-e4b-it", "CHAT_ENGINE": "free" },
+    "ai": { "binding": "AI" },
     "ratelimits": [
       { "name": "CHAT_RATE", "namespace_id": "1002", "simple": { "limit": 15, "period": 60 } }
     ]

@@ -100,6 +100,7 @@
     if (m.role === 'user') box.appendChild(el('p', null, m.content));
     else box.innerHTML = format(m.content);
     if (m.kind === 'demo') box.appendChild(el('p', 'msg-note', 'Test mode: MedGemma is not connected yet. This is a draft answer that Dr Suraj Hindiskere has not reviewed yet.'));
+    if (m.kind === 'free') box.appendChild(el('p', 'msg-note', 'Written by an AI model (Gemma) from Dr Suraj Hindiskere\'s answers. It can make mistakes and is not medical advice.'));
     if (m.sources && m.sources.length) {
       var more = el('p', 'msg-src');
       more.appendChild(document.createTextNode('Read more: '));

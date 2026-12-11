@@ -83,3 +83,12 @@ python3 tools/chat_export.py build review/chats-<date>.csv clinic_qa.csv
 - MedGemma is told never to diagnose, read reports, give a prognosis for a person, change medicines, or advise removing a lump before an MRI and specialist review.
 - At most 15 questions per minute per visitor (`ratelimits` in `wrangler.jsonc`); questions over 1,000 characters are refused.
 - Only the website itself can call `/api/chat`.
+
+## Free option: Gemma on Cloudflare Workers AI
+
+With `CHAT_ENGINE` set to `"free"` in wrangler.jsonc (the default now), and no `MEDGEMMA_URL` secret,
+the chat answers with Google's Gemma 4 (`@cf/google/gemma-4-26b-a4b-it`) on Cloudflare Workers AI,
+in the same Cloudflare account as the site. There is no key to create and no card needed.
+Cloudflare's free allowance is 10,000 Neurons a day, roughly 200 questions; it resets at 05:30 IST.
+When it runs out, or Workers AI fails, the chat falls back to the reviewed answers automatically.
+Red-flag messages never reach the model. Set `CHAT_ENGINE` to anything else to switch the AI off.

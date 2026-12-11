@@ -168,6 +168,27 @@ export async function askModel(env, history, hits) {
   }
 }
 
+// Free option: Gemma 4 on Cloudflare Workers AI, inside the same Cloudflare account as the site.
+// Cloudflare gives 10,000 free "Neurons" a day (about 200 questions). When they run out,
+// the call fails and the worker falls back to the reviewed answers until 05:30 IST.
+export const FREE_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+
+export async function askWorkersAI(env, history, hits) {
+  const messages = [
+    { role: "system", content: SYSTEM_PROMPT + "\n\n" + contextBlock(hits) },
+    ...history,
+  ];
+  const data = await env.AI.run(env.FREE_MODEL || FREE_MODEL, {
+    messages,
+    max_completion_tokens: 1500,
+    temperature: 0.3,
+  });
+  const raw = data?.choices?.[0]?.message?.content ?? data?.response;
+  const reply = clean(typeof raw === "string" ? raw : "");
+  if (!reply) throw new Error("empty reply from Workers AI");
+  return { reply };
+}
+
 // ---------- 4. Privacy ----------
 // Removes the obvious identifiers before anything is stored. Names are not reliably removable
 // by code, so stored conversations must still be read by a person before any training use.
