@@ -52,7 +52,13 @@
     '</div>' +
     '<form class="chat-form" hidden><label class="sr" for="chatInput">Your question</label>' +
       '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="Type your question" required></textarea>' +
-      '<button type="submit" class="btn dark">Send</button></form>' +
+      '<button type="button" class="chat-mic" aria-label="Speak your question" aria-pressed="false" hidden>' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
+      '<button type="submit" class="btn dark chat-send">Send</button></form>' +
+    '<p class="chat-voice" hidden><label>Speaking in <select class="chat-lang" aria-label="Language you will speak">' +
+      '<option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="kn-IN">ಕನ್ನಡ</option>' +
+      '<option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="ml-IN">മലയാളം</option>' +
+      '<option value="mr-IN">मराठी</option><option value="bn-IN">বাংলা</option></select></label> <span class="chat-voice-msg" aria-live="polite"></span></p>' +
     '<p class="chat-foot">Please don\'t share names, phone numbers or ID numbers. Not medical advice. <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp our team</a></p>';
 
   document.body.appendChild(launcher);
@@ -75,7 +81,7 @@
   document.querySelectorAll('[data-open-chat]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
 
   function showChat() {
-    intro.hidden = true; log.hidden = false; form.hidden = false;
+    intro.hidden = true; log.hidden = false; form.hidden = false; if (Speech) voiceRow.hidden = false;
     log.innerHTML = '';
     if (!state.messages.length) {
       var hi = el('div', 'msg bot');
@@ -146,7 +152,7 @@
     state.messages.push(mine); save(); render(mine);
     var typing = el('div', 'msg bot typing'); typing.innerHTML = '<span></span><span></span><span></span>'; typing.setAttribute('aria-label', 'The assistant is typing');
     log.appendChild(typing); scroll();
-    form.querySelector('button').disabled = true;
+    form.querySelector('.chat-send').disabled = true;
 
     var history = state.messages.filter(function (m) { return m.kind !== 'error'; }).slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
     fetch('/api/chat', {
@@ -164,11 +170,52 @@
       .catch(function () { return { role: 'assistant', content: 'Sorry, the assistant could not be reached. Please check your connection and try again.', kind: 'error', retry: true }; })
       .then(function (m) {
         typing.remove(); state.messages.push(m); save(); render(m); scroll();
-        busy = false; form.querySelector('button').disabled = false; input.focus();
+        busy = false; form.querySelector('.chat-send').disabled = false; input.focus();
       });
   }
 
-  form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; grow(); send(t); });
+  // ---------- Speak instead of typing ----------
+  // Uses the browser's own speech-to-text (Chrome, Edge, Safari, Android, iPhone). The button
+  // is hidden where the browser can't do it. Words appear in the box so the person can check
+  // and correct them before pressing Send.
+  var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var mic = panel.querySelector('.chat-mic'), voiceRow = panel.querySelector('.chat-voice');
+  var langSel = panel.querySelector('.chat-lang'), voiceMsg = panel.querySelector('.chat-voice-msg');
+  var rec = null, listening = false, before = '';
+  if (Speech) {
+    mic.hidden = false; if (!form.hidden) voiceRow.hidden = false;
+    try { var saved = localStorage.getItem('shChatLang'); if (saved) langSel.value = saved; } catch (e) {}
+    langSel.addEventListener('change', function () { try { localStorage.setItem('shChatLang', langSel.value); } catch (e) {} });
+    mic.addEventListener('click', function () { listening ? stopListening() : startListening(); });
+  }
+  function setListening(on) {
+    listening = on; mic.classList.toggle('on', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mic.setAttribute('aria-label', on ? 'Stop listening' : 'Speak your question');
+    voiceMsg.textContent = on ? 'Listening… tap the mic again when you finish.' : '';
+  }
+  function startListening() {
+    if (busy) return;
+    rec = new Speech();
+    rec.lang = langSel.value; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    before = input.value ? input.value.replace(/\s*$/, ' ') : '';
+    rec.onresult = function (e) {
+      var said = '';
+      for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+      input.value = (before + said).slice(0, 1000); grow();
+    };
+    rec.onerror = function (e) {
+      setListening(false);
+      voiceMsg.textContent = (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+        ? 'Please allow the microphone for this site, or type your question.'
+        : e.error === 'no-speech' ? 'I didn\'t hear anything. Tap the mic and try again.'
+        : 'Voice input didn\'t work. Please type your question.';
+    };
+    rec.onend = function () { if (listening) { setListening(false); input.focus(); } };
+    try { rec.start(); setListening(true); } catch (e) { setListening(false); }
+  }
+  function stopListening() { if (rec) try { rec.stop(); } catch (e) {} setListening(false); input.focus(); }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (listening) stopListening(); var t = input.value; input.value = ''; grow(); send(t); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
   function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; }
   input.addEventListener('input', grow);

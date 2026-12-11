@@ -315,4 +315,14 @@ footer .disclaimer{grid-column:1/-1;border-top:var(--hair);padding-top:var(--s4)
   html.chat-open .chat-launch{display:none}
 }
 @media (prefers-reduced-motion:reduce){.typing span{animation:none;opacity:.6}}
+.chat-mic{flex:none;width:46px;min-height:46px;display:flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--mist);color:var(--ink);cursor:pointer;padding:0}
+.chat-mic[hidden]{display:none}
+.chat-mic:hover{border-color:var(--ink)}
+.chat-mic.on{background:var(--ink);border-color:var(--ink);color:var(--yellow);animation:chatmic 1.2s infinite ease-in-out}
+@keyframes chatmic{50%{box-shadow:0 0 0 4px rgba(254,220,52,.45)}}
+.chat-voice{padding:0 var(--s4) var(--s2);margin:0;font-size:13px;line-height:20px;color:var(--stone)}
+.chat-voice[hidden]{display:none}
+.chat-voice select{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--mist);border-radius:0;background:var(--white);padding:2px 4px;margin-left:4px}
+.chat-voice-msg{margin-left:6px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.chat-mic.on{animation:none}}
 @media print{.chat-launch,.chat-panel{display:none!important}}
