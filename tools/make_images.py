@@ -278,3 +278,14 @@ scene("followup", "A timeline of check-ups, closer together in the first two yea
       + label(220, 174, "5 years", "middle", 11) + label(286, 174, "10 years", "middle", 11)
       + label(96, 102, "Closer watch", "middle", 12) + label(240, 102, "Less often", "middle", 12))
 print("understanding-sarcoma round 2 illustrations written")
+
+# pathological fracture fixation: an intramedullary nail inside a weakened bone
+svg("surg-rod", "0 0 260 300",
+    f'<rect width="260" height="300" rx="16" fill="{G4}"/>'
+    + bone(70, 4, 0.98, fill="#fff")
+    + f'<ellipse cx="130" cy="150" rx="14" ry="26" fill="{G3}" stroke="{INK}" stroke-width="2" stroke-dasharray="3 3"/>'
+    f'<path d="M112 146L124 152L136 144L148 154" stroke="{INK}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>'
+    f'<rect x="125" y="34" width="10" height="222" rx="5" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    + "".join(f'<path d="M108 {y}H152" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>' for y in (58, 74, 228, 242)),
+    "A metal rod passed down the centre of a weakened bone and locked with screws")
+print("fracture fixation illustration written")
