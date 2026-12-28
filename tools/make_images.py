@@ -233,3 +233,48 @@ scene("p-circle", "A small circle of people around the patient",
       + "".join(f'<circle cx="{cx}" cy="{cy}" r="20" fill="#fff" stroke="{INK}" stroke-width="2.5"/>' for cx, cy in [(160, 36), (76, 120), (244, 120), (160, 204)])
       + f'<circle cx="160" cy="120" r="26" fill="{Y}" stroke="{INK}" stroke-width="2.5"/>')
 print("family illustrations written")
+
+# ---------- 9. Understanding sarcoma, round 2 (Dec 2026) ----------
+# biopsy: a cross-section of the thigh with an image-guided core needle
+scene("biopsy", "A core needle guided into a tumour, with a scan screen showing the needle's path",
+      f'<path d="M24 196C24 120 80 84 160 84S296 120 296 196Z" fill="#fff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+      f'<path d="M40 196C40 132 92 100 160 100S280 132 280 196" fill="none" stroke="{G3}" stroke-width="2" stroke-dasharray="4 5"/>'
+      f'<ellipse cx="128" cy="168" rx="22" ry="18" fill="{G4}" stroke="{INK}" stroke-width="2.5"/><ellipse cx="128" cy="168" rx="9" ry="7" fill="{G3}"/>'
+      + blob(200, 150, 34, 26, sw=2.5, fill=G4)
+      + "".join(f'<circle cx="{cx}" cy="{cy}" r="1.8" fill="{G2}"/>' for cx, cy in [(188, 142), (202, 156), (214, 144), (196, 164), (210, 132)])
+      + f'<path d="M262 26L214 138" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+      f'<rect x="254" y="8" width="22" height="30" rx="4" transform="rotate(23 265 23)" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+      f'<rect x="20" y="20" width="92" height="58" rx="6" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+      f'<path d="M30 66C40 44 82 44 102 66" fill="none" stroke="{G3}" stroke-width="2"/><circle cx="72" cy="54" r="7" fill="{G3}"/><path d="M92 28L74 52" stroke="{INK}" stroke-width="1.8"/>'
+      + label(66, 92, "Scan guidance", "middle", 11)
+      + leader(128, 168, 96, 214) + label(92, 228, "Bone", "end", 11)
+      + leader(220, 160, 250, 214) + label(254, 228, "Tumour", "start", 11))
+
+# tumour board: specialists around one table, the scan and the slide side by side
+scene("board", "Specialists sitting around one table, looking at a scan and a biopsy slide together",
+      f'<rect x="96" y="22" width="60" height="44" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/><path d="M112 58C114 40 138 40 140 58" fill="none" stroke="{G3}" stroke-width="2"/><circle cx="126" cy="44" r="5" fill="{G3}"/>'
+      f'<rect x="164" y="22" width="60" height="44" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+      + "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{G2}" stroke-width="1.6"/>' for cx, cy, r in [(182, 38, 5), (196, 48, 6), (208, 36, 4), (186, 54, 3)])
+      + person(64, 92, .72) + person(256, 92, .72) + person(118, 104, .66) + person(202, 104, .66) + person(160, 108, .62)
+      + f'<path d="M30 178H290L270 206H50Z" fill="#fff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+      + f'<rect x="132" y="184" width="56" height="14" rx="2" fill="{G4}" stroke="{G2}" stroke-width="1.5"/>')
+
+# rehabilitation: a person walking with crutches beside a physiotherapist
+scene("rehab", "A patient walking with crutches while a physiotherapist walks beside them",
+      GROUND
+      + f'<circle cx="130" cy="52" r="16" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+      + f'<path d="M130 68V134M130 134L114 204M130 134L148 204M130 86L104 118M130 86L156 118" stroke="{INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + f'<path d="M102 112L90 206M158 112L170 206M94 118H106M154 118H166" stroke="{G2}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + person(228, 82, .9))
+
+# follow-up: a timeline of check-ups, closer together in the first years
+scene("followup", "A timeline of check-ups, closer together in the first two years and further apart later",
+      f'<path d="M30 130H296" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/>'
+      + "".join(f'<circle cx="{x}" cy="130" r="5" fill="#fff" stroke="{INK}" stroke-width="2"/>' for x in (40, 56, 72, 88, 104, 120, 136, 152))
+      + "".join(f'<circle cx="{x}" cy="130" r="5" fill="#fff" stroke="{INK}" stroke-width="2"/>' for x in (176, 200, 224))
+      + f'<circle cx="284" cy="130" r="5" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+      + "".join(f'<path d="M{x} 146V156" stroke="{G2}" stroke-width="1.5"/>' for x in (40, 152, 224, 284))
+      + label(40, 174, "Start", "middle", 11) + label(152, 174, "2 years", "middle", 11)
+      + label(220, 174, "5 years", "middle", 11) + label(286, 174, "10 years", "middle", 11)
+      + label(96, 102, "Closer watch", "middle", 12) + label(240, 102, "Less often", "middle", 12))
+print("understanding-sarcoma round 2 illustrations written")

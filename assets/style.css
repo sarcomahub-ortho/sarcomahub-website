@@ -274,3 +274,5 @@ footer .disclaimer{grid-column:1/-1;border-top:var(--hair);padding-top:var(--s4)
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--white);padding:10px 16px;z-index:20}
 .skip:focus{left:16px}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+#warning-signs{scroll-margin-top:120px}
+.type p+p{margin-top:var(--s2)}
