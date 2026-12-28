@@ -8,6 +8,11 @@ const PUBLIC_LAUNCH = false;
 const PUBLIC_HOSTS = new Set(["sarcomahub.com", "www.sarcomahub.com"]);
 const SHARED = ["/assets/logo-96.png", "/assets/logo-sh.svg", "/assets/logo-800.webp", "/assets/logo-800.jpg", "/assets/letter-s.svg", "/assets/letter-h.svg", "/assets/favicon-32.png", "/assets/apple-touch-icon.png", "/assets/og-image.jpg"];
 
+// The chat-only page (/chat/, short link /ask) is open on the public domain even before launch,
+// so it can be forwarded to patients while the rest of the site shows "coming soon".
+const CHAT_OPEN = new Set(["/chat", "/chat/", "/chat/index.html", "/chat/manifest.webmanifest", "/ask", "/ask/",
+  "/assets/style.css", "/assets/chat.js", "/assets/icon-192.png", "/assets/icon-512.png"]);
+
 const LIMITS = { message: 1000, turns: 10, turnChars: 3000 };
 const KEEP_DAYS = 365; // how long consented conversations are kept, then deleted automatically
 
@@ -124,7 +129,7 @@ export default {
     }
 
     if (PUBLIC_LAUNCH || !PUBLIC_HOSTS.has(url.hostname)) return env.ASSETS.fetch(request);
-    if (SHARED.includes(url.pathname)) return env.ASSETS.fetch(request);
+    if (SHARED.includes(url.pathname) || CHAT_OPEN.has(url.pathname)) return env.ASSETS.fetch(request);
     if (url.pathname === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
     }

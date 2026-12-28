@@ -76,7 +76,7 @@
   function close() { panel.hidden = true; launcher.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('chat-open'); launcher.focus(); }
   launcher.addEventListener('click', function () { panel.hidden ? open() : close(); });
   panel.querySelector('.chat-x').addEventListener('click', close);
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.documentElement.classList.contains('chat-app')) close(); });
   document.querySelectorAll('[data-open-chat]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
 
   function showChat() {
@@ -220,4 +220,27 @@
   input.addEventListener('input', grow);
 
   if (state.agreed) showChat();
+
+  // ---------- Chat-only page (/chat/): the link people forward, and the home-screen shortcut ----------
+  if (document.documentElement.classList.contains('chat-app')) {
+    launcher.hidden = true;
+    panel.querySelector('.chat-x').hidden = true;
+    panel.hidden = false;
+    var site = el('a', 'chat-site', 'sarcomahub.com'); site.href = '/';
+    panel.querySelector('.chat-head').appendChild(site);
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (!standalone) {
+      var hint = el('p', 'chat-install');
+      var ios = /iP(hone|ad|od)/.test(navigator.userAgent);
+      if (ios) hint.textContent = 'Tip: to keep this chat on your phone, tap Share, then "Add to Home Screen".';
+      intro.appendChild(hint);
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        hint.textContent = '';
+        var b = el('button', 'chat-chip', 'Add this chat to your home screen'); b.type = 'button';
+        b.addEventListener('click', function () { e.prompt(); e.userChoice.then(function () { hint.remove(); }); });
+        hint.appendChild(b);
+      });
+    }
+  }
 })();

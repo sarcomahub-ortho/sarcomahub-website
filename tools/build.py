@@ -16,7 +16,46 @@ import pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tools" / "pages"
-V = "17"  # bump to make browsers fetch fresh CSS, JS and images
+V = "18"  # bump to make browsers fetch fresh CSS, JS and images
+
+
+CHAT_APP = """<!doctype html>
+<html lang="en-IN" class="chat-app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ask SarcomaHub</title>
+<meta name="description" content="Ask any question about bone and soft tissue tumours, tests, surgery or recovery.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SarcomaHub">
+<meta property="og:title" content="Ask SarcomaHub">
+<meta property="og:description" content="Ask any question about bone and soft tissue tumours, tests, surgery or recovery.">
+<meta property="og:url" content="https://www.sarcomahub.com/chat/">
+<meta property="og:image" content="https://www.sarcomahub.com/assets/og-image.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="/chat/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SarcomaHub">
+<link rel="icon" href="/assets/favicon-32.png?v={v}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={v}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v={v}">
+<script src="/assets/chat.js?v={v}" defer></script>
+</head>
+<body>
+<noscript><p style="padding:24px">Please turn on JavaScript to use the SarcomaHub chat, or message us on WhatsApp +91 9111 60 9222.</p></noscript>
+</body>
+</html>
+"""
+
+
+def build_chat_app():
+    out = ROOT / "chat" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(CHAT_APP.replace("{v}", V), encoding="utf-8")
 
 NAV = [
     ("home", "/", "Home"),
@@ -137,3 +176,5 @@ def build(src):
 if __name__ == "__main__":
     for f in sorted(PAGES.glob("*.html")):
         build(f)
+    build_chat_app()
+    print("built chat/index.html")
